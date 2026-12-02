@@ -1,0 +1,1 @@
+{"name":"@bakery/simulator","private":true,"type":"module","scripts":{"dev":"tsx src/index.ts","build":"tsc --noEmit","typecheck":"tsc --noEmit"},"dependencies":{"tsx":"^4.19.4","@bakery/shared":"workspace:*"}}

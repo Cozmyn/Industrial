@@ -1,0 +1,27 @@
+{
+  "name": "@bakery/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.3.3",
+    "@fastify/websocket": "^11.0.2",
+    "@fastify/swagger": "^9.5.1",
+    "@fastify/swagger-ui": "^5.2.2",
+    "pg": "^8.16.0",
+    "zod": "^3.25.0",
+    "tsx": "^4.19.4",
+    "@bakery/shared": "workspace:*",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.17.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.1",
+    "@types/ws": "^8.18.1",
+    "@types/pdfkit": "^0.13.9"
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"@bakery/shared","private":true,"type":"module","exports":"./src/index.ts","scripts":{"build":"tsc --noEmit","typecheck":"tsc --noEmit"},"dependencies":{"zod":"^3.25.0"}}
