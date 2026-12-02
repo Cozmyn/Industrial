@@ -8,6 +8,7 @@ import {z} from 'zod';
 import {init,pool,getRecipe,listRecipes,saveFrame,latestFrames,currentState,saveState,readStates,alarms,settings} from './database/store';
 import {measure,aggregate} from './modules/calculations';
 import {registerReports} from './modules/reports';
+import {registerAdmin,evaluateAlarms} from './modules/admin';
 await init();
 const app=Fastify({logger:true});
 await app.register(websocket);
@@ -15,7 +16,7 @@ await app.register(swagger,{openapi:{info:{title:'Bakery Line Monitor',version:'
 await app.register(swaggerUi,{routePrefix:'/api/docs'});
 const peers=new Set<{send:(data:string)=>void;readyState:number}>();
 async function snapshot():Promise<Snapshot>{const latest=await latestFrames(),state=await currentState(),recipe=await getRecipe(state.productId);if(!recipe)throw Error('Missing recipe');const cfg=await settings();const frames:Snapshot['frames']={};for(const f of latest)frames[f.cameraId]=f;const online=Object.fromEntries(cameras.map(id=>[id,!!frames[id]&&Date.now()-Date.parse(frames[id]!.timestamp)<(cfg.find(c=>c.cameraId===id)?.offlineSeconds??10)*1000])) as Record<CameraId,boolean>;return {frames,online,state,recipe,alarms:await alarms(),serverTime:new Date().toISOString()};}
-async function broadcast(){const s=JSON.stringify({type:'snapshot',data:await snapshot()});for(const p of peers)if(p.readyState===1)p.send(s);}
+async function broadcast(){const current=await snapshot();await evaluateAlarms(current);current.alarms=await alarms();const s=JSON.stringify({type:'snapshot',data:current});for(const p of peers)if(p.readyState===1)p.send(s);}
 app.get('/api/v1/health',async()=>{await pool.query('SELECT 1');return {status:'ok'};});
 app.get('/api/v1/live',async()=>snapshot());
 app.get('/api/v1/recipes',async()=>listRecipes());
@@ -35,6 +36,7 @@ app.post('/api/v1/simulator/state',async(req,reply)=>{
  const previous=await currentState();if(previous.state===p.data.state&&previous.productId===p.data.productId&&previous.reason===p.data.reason)return previous;
  const event={...p.data,id:randomUUID(),timestamp:new Date().toISOString()};await saveState(event);await broadcast();return event;
 });
+await registerAdmin(app,broadcast);
 await registerReports(app);
 const timer=setInterval(()=>void broadcast().catch(e=>app.log.error(e)),2000);timer.unref();
 app.addHook('onClose',async()=>{clearInterval(timer);await pool.end()});
