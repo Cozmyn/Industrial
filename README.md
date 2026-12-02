@@ -36,7 +36,7 @@ pnpm test
 pnpm exec playwright install chromium
 pnpm test:e2e
 ```
-E2E necesită serviciile Compose pornite. GitHub Actions execută verificările și produce artifactul bakery-screenshots cu capturile reale ale ecranelor. Capturile nu sunt încă incluse în repository; pot fi generate prin testul screenshots.spec.ts. Verificați rezultatul CI înainte de a considera shell-ul validat.
+Vitest rulează numai fișierele unitare *.test.ts/tsx; Playwright rulează separat suitele din tests/e2e. E2E necesită serviciile Compose pornite. GitHub Actions execută verificările și produce artifactul bakery-screenshots cu capturile reale ale ecranelor. Capturile nu sunt încă incluse în repository; pot fi generate prin testul screenshots.spec.ts. Verificați rezultatul CI înainte de a considera shell-ul validat.
 
 ## Date reale
 Consultați docs/REAL_DATA_INTEGRATION.md, docs/openapi.yaml și docs/examples/detection.json. Adaptorul trebuie să transforme semnalele reale în contractul comun; driver-ele OPC UA/MQTT/Modbus nu sunt implementate. Calibrarea mm/pixel nu poate măsura înălțimea dintr-o singură cameră 2D.

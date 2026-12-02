@@ -17,7 +17,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
-      - run: pnpm test
+      - name: Unit tests (Vitest)
+        run: pnpm test
       - run: docker compose up -d --build
       - run: |
           for i in $(seq 1 60); do
@@ -26,7 +27,8 @@ jobs:
           done
           exit 1
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+      - name: Browser and API E2E tests (Playwright)
+        run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:

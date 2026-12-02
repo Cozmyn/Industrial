@@ -6,3 +6,8 @@ h2{font-size:17px;font-weight:600;margin:0 0 12px}.section-head{display:flex;ali
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.filters label,label.field{display:grid;gap:8px;color:var(--muted);font-size:12px}input,select{min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:8px;min-height:44px;padding:8px 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.sort{border:0;background:none;color:inherit;text-align:left}.gauge{text-align:center}.gauge svg{max-width:160px;width:100%;margin:auto}.gauge strong{font-size:14px}.action:disabled{opacity:.5;cursor:not-allowed}
 
 .belt-svg{display:block;width:100%;height:auto;margin:16px 0;border:1px solid #465161;border-radius:8px;overflow:hidden}.svg-bread{cursor:pointer;outline:none}.svg-bread:focus rect{stroke:#38bdf8;stroke-width:4}.svg-bread.moving{animation:svg-conveyor 3s linear infinite}@keyframes svg-conveyor{from{transform:translateY(-13px)}to{transform:translateY(13px)}}
+
+/* Honor reduced motion, including animated interactive SVG targets. */
+@media (prefers-reduced-motion: reduce) {
+  .svg-bread.moving,.bread.moving,.skeleton { animation: none !important; }
+}
