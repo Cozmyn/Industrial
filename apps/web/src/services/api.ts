@@ -1,0 +1,4 @@
+export async function api<T>(path:string,method='GET',body?:unknown):Promise<T>{const token=sessionStorage.getItem('bakery-token');const r=await fetch('/api/v1'+path,{method,headers:{...(body===undefined?{}:{'content-type':'application/json'}),...(token?{authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error('Eroare serviciu ('+r.status+')');return r.json() as Promise<T>;}
+export const fmt=(n:number|null|undefined,d=1)=>n==null?'—':new Intl.NumberFormat('ro-RO',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+export const date=(v:string)=>new Intl.DateTimeFormat('ro-RO',{timeZone:'Europe/Bucharest',dateStyle:'short',timeStyle:'medium'}).format(new Date(v));
+export const stateLabels={running:'Rulează',stopped:'Oprit',fault:'Avarie',changeover:'Schimbare produs'} as const;
