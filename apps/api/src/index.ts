@@ -7,6 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import {init,pool,getRecipe,listRecipes,saveFrame,latestFrames,currentState,saveState,readStates,alarms,settings} from './database/store';
 import {measure,aggregate} from './modules/calculations';
+import {registerReports} from './modules/reports';
 await init();
 const app=Fastify({logger:true});
 await app.register(websocket);
@@ -34,6 +35,7 @@ app.post('/api/v1/simulator/state',async(req,reply)=>{
  const previous=await currentState();if(previous.state===p.data.state&&previous.productId===p.data.productId&&previous.reason===p.data.reason)return previous;
  const event={...p.data,id:randomUUID(),timestamp:new Date().toISOString()};await saveState(event);await broadcast();return event;
 });
+await registerReports(app);
 const timer=setInterval(()=>void broadcast().catch(e=>app.log.error(e)),2000);timer.unref();
 app.addHook('onClose',async()=>{clearInterval(timer);await pool.end()});
 await app.listen({host:'0.0.0.0',port:3001});
