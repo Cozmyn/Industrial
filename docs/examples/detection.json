@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "eventId": "demo-001-P1",
+  "cameraId": "P1",
+  "timestamp": "2026-12-02T10:30:15Z",
+  "productId": "paine-alba-500",
+  "beltSpeedMMin": 6,
+  "source": "simulator",
+  "detections": [
+    {
+      "breadId": "demo-001-1",
+      "lineIndex": 1,
+      "heightMm": 85,
+      "widthMm": 120,
+      "lengthMm": 250
+    },
+    {
+      "breadId": "demo-001-2",
+      "lineIndex": 2,
+      "heightMm": 83,
+      "widthMm": 119,
+      "lengthMm": 251
+    },
+    {
+      "breadId": "demo-001-3",
+      "lineIndex": 3,
+      "heightMm": 91,
+      "widthMm": 120,
+      "lengthMm": 250
+    }
+  ]
+}

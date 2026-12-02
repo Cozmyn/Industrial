@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Bakery Line Monitor
+  version: 1.0.0
+paths:
+  /api/v1/ingestion/detections:
+    post:
+      summary: Ingest a calibrated camera frame
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Frame'
+      responses:
+        '200':
+          description: Accepted or duplicate event with aggregate
+        '400':
+          description: Invalid frame
+        '404':
+          description: Unknown recipe
+  /api/v1/live:
+    get:
+      responses:
+        '200':
+          description: Current live snapshot
+components:
+  schemas:
+    Frame:
+      type: object
+      required: [schemaVersion,eventId,cameraId,timestamp,productId,beltSpeedMMin,source,detections]
+      properties:
+        schemaVersion: {type: integer, enum: [1]}
+        eventId: {type: string}
+        cameraId: {type: string, enum: [P1,P2,P3]}
+        timestamp: {type: string, format: date-time}
+        productId: {type: string}
+        beltSpeedMMin: {type: number, minimum: 0}
+        source: {type: string}
+        detections:
+          type: array
+          maxItems: 12
+          items:
+            type: object
+            required: [breadId,lineIndex,heightMm,widthMm,lengthMm]
+            properties:
+              breadId: {type: string}
+              lineIndex: {type: integer, minimum: 1, maximum: 12}
+              heightMm: {type: number, minimum: 0, exclusiveMinimum: true}
+              widthMm: {type: number, minimum: 0, exclusiveMinimum: true}
+              lengthMm: {type: number, minimum: 0, exclusiveMinimum: true}
+              defect: {type: string, enum: [stuck,missing]}
