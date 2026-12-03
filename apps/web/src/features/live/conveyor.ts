@@ -17,7 +17,7 @@ export function ingestFrame(state:ConveyorState,frame:MeasuredFrame,initialAgeSe
   if(!Number.isFinite(time)||state.lastEventId===frame.eventId||
      (state.latestTimestamp!==null&&time<state.latestTimestamp))return state;
   const geometryChanged=state.laneCount!==null&&(state.laneCount!==frame.laneCount||state.productId!==frame.productId);
-  let tracks=geometryChanged?[]:[...state.tracks];
+  const tracks=geometryChanged?[]:[...state.tracks];
   const seen=new Set(state.seen);
   const initialPosition=state.latestTimestamp===null?Math.max(0,initialAgeSeconds)*speedMmPerSecond(frame.beltSpeedMMin):0;
   for(const measurement of frame.detections){
