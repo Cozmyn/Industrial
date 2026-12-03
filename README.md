@@ -43,3 +43,6 @@ Consultați docs/REAL_DATA_INTEGRATION.md, docs/openapi.yaml și docs/examples/d
 
 ## Limitări
 Istoric disponibil de la pornire (nu există backfill artificial). Rapoartele sunt limitate la 31 de zile. OEE folosește P3, timpii înregistrați și capacitatea nominală, nu o certificare MES. Interfața este construită independent cu Tailwind și primitive compatibile shadcn, nu întregul registry shadcn. Verificarea WCAG, exporturilor, securității și dimensionării pentru volum industrial este necesară înainte de producție.
+
+## Live View: pâini și mișcare
+Ilustrație SVG cu tăietură în Z, proporții individuale și date pe culoar. Obiectele intră sus, traversează câmpul cu viteza benzii și ies jos fără buclă. Vezi [docs/LIVE_VIEW.md](docs/LIVE_VIEW.md) pentru geometria demonstrativă și integrarea pozițiilor reale.

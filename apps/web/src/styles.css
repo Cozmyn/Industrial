@@ -5,9 +5,33 @@ h2{font-size:17px;font-weight:600;margin:0 0 12px}.section-head{display:flex;ali
 
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.filters label,label.field{display:grid;gap:8px;color:var(--muted);font-size:12px}input,select{min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:8px;min-height:44px;padding:8px 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.sort{border:0;background:none;color:inherit;text-align:left}.gauge{text-align:center}.gauge svg{max-width:160px;width:100%;margin:auto}.gauge strong{font-size:14px}.action:disabled{opacity:.5;cursor:not-allowed}
 
-.belt-svg{display:block;width:100%;height:auto;margin:16px 0;border:1px solid #465161;border-radius:8px;overflow:hidden}.svg-bread{cursor:pointer;outline:none}.svg-bread:focus rect{stroke:#38bdf8;stroke-width:4}.svg-bread.moving{animation:svg-conveyor 3s linear infinite}@keyframes svg-conveyor{from{transform:translateY(-13px)}to{transform:translateY(13px)}}
+.belt-svg{display:block;width:100%;height:auto;margin:16px 0;border:1px solid #465161;border-radius:8px;overflow:hidden}.svg-bread{cursor:pointer;outline:none}.svg-bread:focus .bread-hit{stroke:#38bdf8;stroke-width:3;stroke-dasharray:none}
 
 /* Honor reduced motion, including animated interactive SVG targets. */
 @media (prefers-reduced-motion: reduce) {
   .svg-bread.moving,.bread.moving,.skeleton { animation: none !important; }
 }
+
+/* Live camera: a fixed field of view, physical proportions and clipped tracks. */
+.camera-window{margin:16px 0;background:#111820;border:1px solid #465161;border-radius:12px;overflow:hidden}
+.camera-direction{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;color:#c0cfdb;font-size:10px;font-weight:600;letter-spacing:.08em}
+.camera-direction svg{color:#38bdf8}
+.camera-window .belt-svg{margin:0;border:0;border-radius:0;max-height:350px;overflow:hidden;background:#18212b}
+.svg-bread{cursor:pointer;outline:none}
+.svg-bread:focus-visible .bread-hit{stroke:#38bdf8;stroke-width:3;stroke-dasharray:none}
+.svg-bread:hover .bread-hit{stroke:#38bdf8;stroke-width:2}
+.individual-measurements{margin-top:16px}
+.individual-measurements h3{margin:0;font-size:13px;font-weight:600}
+.bread-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:8px}
+.bread-data-card{display:grid;align-content:start;gap:5px;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0;font-size:11px}
+.bread-data-card:hover{border-color:var(--accent)}
+.bread-data-reject{border-color:#be4560}
+.bread-data-missing{border-style:dashed}
+.bread-data-title{display:flex;justify-content:space-between;gap:4px;font-weight:600}
+.bread-data-id{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.bread-data-dims{display:grid;grid-template-columns:1fr 1fr;gap:4px;color:var(--muted)}
+.bread-data-dims b{font-weight:600;color:var(--fg)}
+.bread-data-value{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-weight:700;font-size:13px}
+.bread-data-value .muted{font-size:10px;font-weight:400;align-self:center}
+.live-geometry-note{margin:0 0 16px}
+@media(max-width:600px){.bread-data-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}.camera-window .belt-svg{min-height:120px}.camera-direction{font-size:9px;padding:6px 8px}}
